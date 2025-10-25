@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "key": "google-gemini-image",
+      "provider": "google",
+      "model": "imagen-3",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "token": "YOUR_GEMINI_API_KEY",
+      "capabilities": ["image_generation"],
+      "defaults": {
+        "size": "1024x1024",
+        "safetySettings": "default"
+      },
+      "limits": {
+        "maxInputTokens": 30000,
+        "maxOutputTokens": 4096
+      }
+    },
+    {
+      "key": "google-gemini-pro",
+      "provider": "google",
+      "model": "gemini-2.0-flash",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+      "token": "AIzaSyBirWd8Dzqdak9wklEgxOHiAY8HD2t2OPw",
+      "capabilities": ["chat_completion", "code_generation"],
+      "defaults": {
+        "temperature": 0.2,
+        "topP": 0.9
+      },
+      "limits": {
+        "maxInputTokens": 100000,
+        "maxOutputTokens": 8192
+      }
+    },
+    {
+      "key": "openai-gpt4o-mini",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "baseUrl": "https://api.openai.com/v1",
+      "token": "YOUR_OPENAI_API_KEY",
+      "capabilities": ["chat_completion", "code_generation"],
+      "defaults": {
+        "temperature": 0.2,
+        "topP": 0.9
+      },
+      "limits": {
+        "maxInputTokens": 128000,
+        "maxOutputTokens": 8192
+      }
+    }
+  ],
+  "routing": {
+    "preferences": {
+      "image_generation": ["google-gemini-image"],
+      "code_generation": ["openai-gpt4o-mini", "google-gemini-pro"],
+      "chat_completion": ["google-gemini-pro", "openai-gpt4o-mini"]
+    },
+    "fallback": true,
+    "timeoutsMs": {
+      "default": 30000,
+      "image_generation": 60000
+    }
+  }
+}
